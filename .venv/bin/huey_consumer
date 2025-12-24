@@ -1,0 +1,9 @@
+#!/bin/sh
+'''exec' "/Users/ar/Desktop/Riddhi/ESDS_Fall 2025/Pro Data science /Final Project/housing_app_fall25/.venv/bin/python3.14" "$0" "$@"
+' '''
+import sys
+from huey.bin.huey_consumer import consumer_main
+if __name__ == '__main__':
+    if sys.argv[0].endswith('.exe'):
+        sys.argv[0] = sys.argv[0][:-4]
+    sys.exit(consumer_main())

@@ -1,55 +1,104 @@
 {
-  "dataset_name": "Cosmetics Reviews Classification",
-  "source": "Amazon / Open-source cosmetics reviews",
-  "task_type": "Binary Classification",
+  "dataset": "Online Shoppers Purchasing Intention",
+  "description": "Schema definition for online shopping session data used to predict purchase intention.",
   "target": {
-    "name": "label",
-    "description": "Binary sentiment label derived from rating",
-    "mapping": {
-      "1": "Positive review (rating >= 4)",
-      "0": "Negative review (rating <= 2)"
-    }
+    "name": "Revenue",
+    "type": "boolean",
+    "description": "TRUE if the session resulted in a purchase, FALSE otherwise"
   },
-  "features": [
-    {
-      "name": "review_text",
-      "type": "text",
-      "description": "Customer-written review text",
-      "used_in_model": true
-    },
-    {
-      "name": "rating",
+  "features": {
+    "session_id": {
       "type": "integer",
-      "description": "Star rating from 1 to 5",
-      "used_in_model": true
+      "description": "Unique session identifier (primary key)"
     },
-    {
-      "name": "helpful_votes",
+    "Administrative": {
       "type": "integer",
-      "description": "Number of helpful votes received",
-      "used_in_model": true
+      "description": "Number of administrative pages visited"
     },
-    {
-      "name": "verified_purchase",
+    "Administrative_Duration": {
+      "type": "float",
+      "description": "Total time spent on administrative pages"
+    },
+    "Informational": {
+      "type": "integer",
+      "description": "Number of informational pages visited"
+    },
+    "Informational_Duration": {
+      "type": "float",
+      "description": "Total time spent on informational pages"
+    },
+    "ProductRelated": {
+      "type": "integer",
+      "description": "Number of product-related pages visited"
+    },
+    "ProductRelated_Duration": {
+      "type": "float",
+      "description": "Total time spent on product-related pages"
+    },
+    "BounceRates": {
+      "type": "float",
+      "description": "Bounce rate of the session (0–1)"
+    },
+    "ExitRates": {
+      "type": "float",
+      "description": "Exit rate of the session (0–1)"
+    },
+    "PageValues": {
+      "type": "float",
+      "description": "Average page value for the session"
+    },
+    "SpecialDay": {
+      "type": "float",
+      "description": "Closeness of the site visiting time to a special day (0–1)"
+    },
+    "Month": {
+      "type": "string",
+      "allowed_values": [
+        "Jan", "Feb", "Mar", "Apr", "May", "June",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+      ],
+      "description": "Month of the session"
+    },
+    "OperatingSystems": {
+      "type": "integer",
+      "description": "Operating system identifier"
+    },
+    "Browser": {
+      "type": "integer",
+      "description": "Browser identifier"
+    },
+    "Region": {
+      "type": "integer",
+      "description": "Geographic region identifier"
+    },
+    "TrafficType": {
+      "type": "integer",
+      "description": "Traffic source identifier"
+    },
+    "VisitorType": {
+      "type": "string",
+      "allowed_values": [
+        "Returning_Visitor",
+        "New_Visitor",
+        "Other"
+      ],
+      "description": "Type of visitor"
+    },
+    "Weekend": {
       "type": "boolean",
-      "description": "Whether the purchase was verified",
-      "used_in_model": true
+      "description": "Whether the session occurred on a weekend"
     }
-  ],
-  "preprocessing": {
-    "text": "TF-IDF Vectorization",
-    "numerical": [
-      "StandardScaler",
-      "MinMaxScaler",
-      "LogTransformation"
+  },
+  "database_design": {
+    "normalization": "Third Normal Form (3NF)",
+    "dimension_tables": [
+      "dim_month",
+      "dim_visitor_type",
+      "dim_operating_system",
+      "dim_browser",
+      "dim_region",
+      "dim_traffic_type"
     ],
-    "categorical": "OneHotEncoding"
-  },
-  "splitting_strategy": {
-    "method": "train_test_split",
-    "test_size": 0.2,
-    "stratify_on": "label"
-  },
-  "evaluation_metric": "F1-score",
-  "notes": "Schema used consistently across training, evaluation, and inference pipelines."
+    "fact_table": "fact_session"
+  }
 }

@@ -1,0 +1,3 @@
+Best model: best_model (pipeline)
+Selection criterion: highest test F1
+Test F1: 0.644518
